@@ -1,0 +1,236 @@
+1.
+
+
+def Compute(A, B, i):
+    N = len(A)
+    
+    if i > N:
+        Dump(B)
+        return
+    
+    B[i] = 0           
+    Compute(A, B, i+1) 
+    B[i] = A[i-1]      
+    Compute(A, B, i+1) 
+    B[i] = 0
+
+def Dump(B):
+    for j in range(1, len(B)):
+        if B[j] != 0:
+            print(B[j], end=' ')
+    print() 
+
+
+--------------------------------------------
+2.
+
+
+def Compute(A):
+
+    N = len(A)
+    size = int(math.floor(math.sqrt(N))) + 1
+    B = [None] * (2 * N)
+    Z = [[] for _ in range(size)]
+    
+    for x in A:
+        bucket_index = x % size
+        Z[bucket_index].append(x)
+    
+    counter = 0
+
+    for i in range(size):
+        for x in Z[i]:
+            B[counter] = x
+            counter += 1
+
+    Z = [[] for _ in range(size)]
+
+    for x in A:
+        bucket_index = int(x / size)
+
+        if bucket_index >= size:
+            bucket_index = size - 1
+
+        Z[bucket_index].append(x)
+
+    for i in range(size):
+        for x in Z[i]:
+            B[counter] = x
+            counter += 1 
+    return B
+
+--------------------------------------------
+3.
+ 
+N is the length of A
+
+def Algorithm3(A):
+    B = [0]*(N+1)
+    C = [0]*(N+1)
+    Compute(A, B, C, N)
+
+    m = 1
+    for i in range(1, N + 1):
+        if B[i] > m:
+            m = B[i]
+
+    Dump(A, C, m) if i is greater than 1
+    return
+
+def Compute(A, B, C, N):
+    for i in range(2, N + 1):
+        m = 0
+        # Scan backwards from i-1 down to 1
+        for j in range(i - 1, 0, -1):
+            if A[j] < A[i]:
+                m = j
+                break
+        B[i] = m + 1
+        C[i] = i
+    return
+
+--------------------------------------------
+4.
+
+The pivot "n" is random between p - r
+Swap is simply swapping the elements places in the array.
+N is the length of the array
+i is the median index of the array. 
+
+def Algorithm4(A):
+ 
+    val = Compute(A, 1, N, i)
+    return val
+
+def Compute(A, p, r, i):
+    if p == r:
+        return A[p]
+
+    n = random_between(p, r)
+    pivot_value = A[n]
+    swap(A, n, r)  
+
+    j = p
+    for z in range(p, r):
+        if A[z] <= pivot_value:
+            swap(A, z, j)
+            j += 1
+
+    swap(A, j, r)  
+    k = j
+
+    if k == i:
+        return A[k]
+    elif k < i:
+        return Compute(A, k + 1, r, i)
+    else:
+        return Compute(A, p, k - 1, i)
+
+------------------------------------------------
+5.
+
+N is the size of the array A
+
+def Algorithm5(A, N):
+	B = [0] * (N+1)
+    j = 1
+    
+    while j <= N - 1:
+        i = 1
+        while i <= N - j:
+            p = i
+            m = i + j - 1
+            r = min(i - 1 + 2*j, N)
+
+            for u in range(m + 1, p - 1, -1):
+                B[u - 1] = A[u - 1]
+
+            for x in range(m, r):
+                B[r + m - x] = A[x + 1]
+
+            u = p  
+            v = r  
+
+            for w in range(p, r + 1):
+                if B[v] < B[u]:
+                    A[w] = B[v]
+                    v -= 1
+                else:
+                    A[w] = B[u]
+                    u += 1
+            i += 2 * j
+        j *= 2
+
+--------------------------------------------------------
+6.
+
+
+swap just switches x,y to y,x
+
+def Algorithm6(A, i, N):
+    if i == N:
+
+        for j in range(1, N):
+            if A[j] > A[j+1]:
+                return False
+        return True
+
+    if Algorithm6(A, i + 1, N):
+        return True
+
+    for j in range(i + 1, N + 1):
+        swap(A, i, j)
+        if Algorithm6(A, i + 1, N):
+            return True
+        swap(A, i, j) 
+
+    return False
+
+
+-----------------------------------------------------------
+7. 
+
+
+
+def Algorithm7(A, N):
+    B = [0] * (N + 1)
+   
+    for i in range(1, N + 1):
+        B[A[i]] += 1
+
+    i = 1
+
+    for j in range(1, N + 1):
+        for k in range(B[j]):
+            A[i] = j
+            i += 1
+
+    return A
+
+
+----------------------------------------------------------
+8.
+
+
+
+CompSwap(x.y) is just swapping x,y to y,x if x > y
+
+def Algorithm8(A, N):
+
+    i = 1
+    j = N
+
+    while i < j:
+
+        for k in range(i, j):
+            CompSwap(A[k], A[k+1])
+        for k in range(j-1, i, -1):
+            CompSwap(A[k-1], A[k])
+
+        i += 1
+        j -= 1
+
+    return A
+
+
+
